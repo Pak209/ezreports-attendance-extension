@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EZReports Attendance</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>EZReports attendance</h1>
+          <p class="sub">Session vs All Day · local state</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="toggle" title="When on, no automation clicks (future) — actions are preview only">
+          <input type="checkbox" id="dryRun" />
+          <span>Dry run</span>
+        </label>
+        <button type="button" id="btnRefresh" class="btn primary">Refresh scrape</button>
+        <button type="button" id="btnDebug" class="btn ghost">Debug</button>
+      </div>
+    </header>
+
+    <div id="dryBanner" class="banner hidden" role="status">
+      Dry run is on — suggested actions are preview only.
+    </div>
+
+    <section class="metrics" aria-label="Summary">
+      <article class="card" data-tone="neutral">
+        <h2>Session</h2>
+        <p class="num" id="mSession">0</p>
+        <p class="hint">Students in session view</p>
+      </article>
+      <article class="card" data-tone="neutral">
+        <h2>All Day</h2>
+        <p class="num" id="mAllDay">0</p>
+        <p class="hint">Students on All Day roster</p>
+      </article>
+      <article class="card" data-tone="bad">
+        <h2>Missing from All Day</h2>
+        <p class="num" id="mMissing">0</p>
+        <p class="hint">In session, not on All Day</p>
+      </article>
+      <article class="card" data-tone="warn">
+        <h2>Pending sign-outs</h2>
+        <p class="num" id="mPending">0</p>
+        <p class="hint">Yellow / warning rows, row selectors, markers, or All Day vs session</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Rooms</h2>
+        <span class="pill" id="roomMeta"></span>
+      </div>
+      <div id="roomTables" class="room-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Pending actions</h2>
+        <span class="pill">Queue</span>
+      </div>
+      <ul id="actionQueue" class="action-list"></ul>
+    </section>
+
+    <section id="debugPanel" class="panel debug hidden">
+      <div class="panel-head">
+        <h2>Debug</h2>
+        <button type="button" id="btnClearLog" class="btn ghost sm">Clear log</button>
+      </div>
+      <pre id="debugMeta" class="code"></pre>
+      <ul id="debugLog" class="log"></ul>
+    </section>
+
+    <footer class="foot">
+      <span id="lastSync">Never synced</span>
+      <a href="#" id="openOptions">Options & selectors</a>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

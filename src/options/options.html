@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EZReports Attendance — Options</title>
+    <style>
+      :root {
+        font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        color: #121826;
+        background: #f6f7fb;
+      }
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 8px;
+      }
+      p.lead {
+        color: #5c6578;
+        margin: 0 0 20px;
+      }
+      fieldset {
+        border: 1px solid #d8deea;
+        border-radius: 10px;
+        padding: 16px;
+        margin: 0 0 16px;
+        background: #fff;
+      }
+      legend {
+        font-weight: 650;
+        padding: 0 6px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 10px 0 4px;
+        color: #3b4254;
+      }
+      input[type='text'],
+      textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #d8deea;
+        font-size: 13px;
+      }
+      textarea {
+        min-height: 72px;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .hint {
+        font-size: 12px;
+        color: #5c6578;
+        margin: 4px 0 0;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      button {
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: none;
+        background: #3b5bdb;
+        color: #fff;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #eef1f8;
+        color: #121826;
+        border: 1px solid #d8deea;
+      }
+      #status {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #2e7d32;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>EZReports Attendance — Options</h1>
+    <p class="lead">
+      Tune URL detection and CSS selectors to match your EZReports DOM. Use DevTools on a live page to copy
+      stable selectors (prefer <code>data-*</code> attributes).
+    </p>
+
+    <form id="form">
+      <fieldset>
+        <legend>URL detection</legend>
+        <label for="urlHints">URL contains (comma-separated)</label>
+        <input id="urlHints" type="text" autocomplete="off" />
+        <p class="hint">Tab URL must include one of these substrings (case-insensitive) for scraping to run.</p>
+
+        <label for="urlPatterns">Advanced: regex patterns (one per line, optional)</label>
+        <textarea id="urlPatterns" placeholder="https://.*\\.example\\.com/.*"></textarea>
+        <p class="hint">If set, at least one pattern must match the full URL (via <code>RegExp</code>).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Selectors</legend>
+        <label for="sessionRoot">Session root</label>
+        <input id="sessionRoot" type="text" />
+        <label for="allDayRoot">All Day root</label>
+        <input id="allDayRoot" type="text" />
+        <label for="studentRow">Student rows (comma-separated CSS)</label>
+        <input id="studentRow" type="text" />
+        <label for="studentIdAttr">Student ID attribute</label>
+        <input id="studentIdAttr" type="text" />
+        <label for="studentNameAttr">Student name attribute (optional)</label>
+        <input id="studentNameAttr" type="text" />
+        <label for="roomAttr">Room attribute (optional)</label>
+        <input id="roomAttr" type="text" />
+        <label for="pendingSignOut">Pending sign-out marker selector</label>
+        <input id="pendingSignOut" type="text" />
+        <label for="pendingSignOutRows">Pending sign-out rows (comma CSS, optional)</label>
+        <input id="pendingSignOutRows" type="text" />
+        <p class="hint">
+          Rows that mean a student still needs checkout (EZReports often uses yellow / warning
+          <code>tr</code> classes). Defaults include <code>yellow-light</code> and
+          <code>warning</code> patterns.
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Defaults</legend>
+        <div class="row">
+          <label><input type="checkbox" id="dryRunDefault" /> Default Dry Run to on</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Local Node helper (future)</legend>
+        <label><input type="checkbox" id="nodeEnabled" /> POST reconciliation to local server</label>
+        <label for="nodeBase">Base URL</label>
+        <input id="nodeBase" type="text" placeholder="http://127.0.0.1:17300" />
+        <p class="hint">Implements <code>POST /reconcile</code> with JSON body from the extension.</p>
+      </fieldset>
+
+      <div class="row">
+        <button type="submit">Save</button>
+        <button type="button" id="reset" class="secondary">Reset selectors to defaults</button>
+      </div>
+      <div id="status"></div>
+    </form>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
